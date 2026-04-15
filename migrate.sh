@@ -9,10 +9,10 @@ fi
 VOLUME_SRC=$1
 VOLUME_DST=$2
 
-echo "Moving data from ${VOLUME_SRC} to ${VOLUME_DST} ..."
+echo "Copying data from ${VOLUME_SRC} to ${VOLUME_DST} ..."
 
 docker run --rm \
-    -v "${VOLUME_SRC}:/SRC" \
+    -v "${VOLUME_SRC}:/SRC:ro" \
     -v "${VOLUME_DST}:/DST" \
     alpine ash -c "rm -rf /DST/* && cp -av /SRC/. /DST/"
 
