@@ -24,7 +24,7 @@ You can use the script listed below to perform.
 ### h2v-copy: host-to-volume data copy
 
 ```sh
-./h2v-copy.sh <host_path> <destination_volume>
+./h2v-copy.sh <host_dir> <destination_volume>
 ```
 
 > **WARN:** The script will **remove all content** in the destination volume before copying the content from the source volume.
