@@ -1,28 +1,30 @@
-# docker-volume-migration-tool
+# docker-volume-tools
 
-This tool is designed to facilitate the migration of Docker volumes from one volume to another.
+This repository includes some convenient tools for docker volume.
 
 ## Basic
 
-The tool uses the `alpine` image as the migration container.
-It mounts the source and destination volumes to the container and runs a command to remove the content of the destination volume and copy the content from the source volume to the destination volume.
+The tools uses the `alpine` image as the operational container.
+It mounts the source and destination volumes to the container and runs a command to complete each tasks.
 
 ## Usage
 
-You can use the script `migrate.sh` to perform the migration.
+You can use the script listed below to perform.
+
+> **NOTE:** You need administrative privileges to run the script.
+
+### v2v-copy: volume-to-volume data copy
 
 ```sh
-./migrate.sh <source_volume> <destination_volume>
+./v2v-copy.sh <source_volume> <destination_volume>
 ```
 
 > **WARN:** The script will **remove all content** in the destination volume before copying the content from the source volume.
->
-> **NOTE:** You need administrative privileges to run the script.
 
-## Internal command
-
-Command that executed by the migration container:
+### h2v-copy: host-to-volume data copy
 
 ```sh
-ash -c "rm -rf /to/* && cp -av /from/. /to/"
+./h2v-copy.sh <host_path> <destination_volume>
 ```
+
+> **WARN:** The script will **remove all content** in the destination volume before copying the content from the source volume.
