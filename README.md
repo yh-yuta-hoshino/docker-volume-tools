@@ -1,42 +1,45 @@
 # docker-volume-tools
 
-This repository includes some convenient tools for docker volume.
+Docker ボリューム間、またはホストのディレクトリから Docker ボリュームへデータをコピーするためのスクリプト集です。
 
-## Basic
+## 仕組み
 
-The tools uses the `alpine` image as the operational container.
-It mounts the source and destination volumes to the container and runs a command to complete each tasks.
+各スクリプトは `alpine` イメージから一時コンテナを起動します。
+コピー元を読み取り専用で `/SRC` に、コピー先を `/DST` にマウントし、コンテナ内でデータをコピーします。
 
-## Usage
+## 実行環境
 
-You can use the script listed below to perform.
+- Bash と、`alpine` イメージを利用できる起動済みの Docker デーモンが必要です。
+- スクリプトの実行には管理者権限が必要です。
+- ホストからコピーする場合は `realpath` も必要です。
 
-> **NOTE:** You need administrative privileges to run the script.
+## 使い方
 
-### v2v-copy: volume-to-volume data copy
+> **警告** 両スクリプトとも、コピー前にコピー先ボリュームの直下で名前が `.` で始まらないファイルとディレクトリを**中身ごと削除します**。
+> 直下の隠しファイルや隠しディレクトリは残ることがあります。
+> コピー元とコピー先には異なる場所を指定し、事前にコピー先をバックアップしてください。
+
+実行後は、`Done.` と表示されても Docker の出力にエラーがないか確認してください。
+
+### v2v-copy でボリューム間のデータをコピーする
+
+`<source_volume>` にコピー元、`<destination_volume>` にコピー先のボリューム名を指定します。
 
 ```sh
 bash v2v-copy.sh <source_volume> <destination_volume>
 ```
 
-> **WARN:** The script will **delete non-hidden entries** in the destination volume before copying the content from the source volume.
+### h2v-copy でホストからボリュームへデータをコピーする
 
-### h2v-copy: host-to-volume data copy
+`<host_dir>` にホスト上のディレクトリのパス、`<destination_volume>` にコピー先のボリューム名を指定します。
 
 ```sh
 bash h2v-copy.sh <host_dir> <destination_volume>
 ```
 
-> **WARN:** The script will **delete non-hidden entries** in the destination volume before copying the content from the source volume.
+## 開発時の検証
 
-## Requirements and checks
+Git、Python 3.9 以上、Bash、標準の Unix ツールを用意し、リポジトリのルートで `sh .paseo/check.sh` を実行してください。
+CI では `sh scripts/test.sh` を実行します。どちらも実際のボリュームに触れずに、構文、不正な入力への対応、Docker に渡す引数を検証します。
 
-Use Bash and a running Docker daemon with access to the Alpine image.
-Host copies also require realpath. Use distinct source and destination
-locations and back up the destination first. Hidden entries may remain.
-Check Docker output for errors even if the script prints Done.
-
-From the repository root, run `sh .paseo/check.sh` with Git, Python 3.9+,
-Bash and standard Unix tools. CI runs `sh scripts/test.sh`. Both check
-syntax, invalid inputs and Docker arguments without touching volumes.
-See [Renovate setup](.template/docs/RENOVATE.md) for dependency updates.
+依存関係の更新については [Renovate の設定](.template/docs/RENOVATE.md) を参照してください。
