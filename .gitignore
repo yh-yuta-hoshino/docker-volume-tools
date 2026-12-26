@@ -1,0 +1,15 @@
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# 作業ツリー固有の一時領域
+/.paseo/tmp/
+
+# リポジトリの依存環境
+/.venv-template/
